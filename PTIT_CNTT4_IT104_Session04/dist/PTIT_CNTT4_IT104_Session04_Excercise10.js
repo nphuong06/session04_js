@@ -1,0 +1,67 @@
+function getCompletedLearners(program) {
+    return program.participants.filter((learner) => learner.hasCompleted);
+}
+function calculateAverageScore(program) {
+    const completedLearners = program.participants.filter((learner) => learner.finalScore !== undefined);
+    if (completedLearners.length === 0)
+        return null;
+    const totalScore = completedLearners.reduce((sum, learner) => { var _a; return sum + ((_a = learner.finalScore) !== null && _a !== void 0 ? _a : 0); }, 0);
+    return totalScore / completedLearners.length;
+}
+function printProgramReport(center) {
+    console.log(`=== TRUNG TÂM: ${center.schoolName} (${center.year}) ===\n`);
+    center.programs.forEach((program, index) => {
+        const total = program.participants.length;
+        const completed = getCompletedLearners(program).length;
+        const avgScore = calculateAverageScore(program);
+        console.log(`${index + 1}. Chương trình: ${program.title} (GV: ${program.instructor})`);
+        console.log(`- Tổng học viên: ${total}`);
+        console.log(`- Hoàn thành: ${completed} học viên`);
+        console.log(`- Trung bình điểm: ${avgScore !== null && avgScore !== void 0 ? avgScore : "N/A"}`);
+        console.log(`- Trạng thái: ${program.isActive ? "ĐANG MỞ" : "ĐÃ ĐÓNG"}`);
+        console.log("");
+    });
+}
+const sampleCenter = {
+    schoolName: "Trung tâm Đào tạo Công nghệ",
+    year: 2025,
+    programs: [
+        {
+            programId: "TP001",
+            title: "Lập trình TypeScript",
+            instructor: "Nguyễn Văn A",
+            isActive: true,
+            participants: [
+                {
+                    learnerId: "L001",
+                    name: "Trần Thị B",
+                    email: "b@example.com",
+                    hasCompleted: true,
+                    finalScore: 8.5,
+                },
+                {
+                    learnerId: "L002",
+                    name: "Lê Văn C",
+                    email: "c@example.com",
+                    hasCompleted: false,
+                },
+            ],
+        },
+        {
+            programId: "TP002",
+            title: "Thiết kế UI/UX",
+            instructor: "Phạm Thị D",
+            isActive: false,
+            participants: [
+                {
+                    learnerId: "L003",
+                    name: "Ngô Minh E",
+                    email: "e@example.com",
+                    hasCompleted: true,
+                    finalScore: 9.0,
+                },
+            ],
+        },
+    ],
+};
+printProgramReport(sampleCenter);
